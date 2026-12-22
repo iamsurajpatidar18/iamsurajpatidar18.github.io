@@ -20,7 +20,7 @@ const Sidebar = () => {
     {
       icon: <Briefcase size={16} />,
       label: 'Focus',
-      value: 'SaaS Architecture'
+      value: 'SaaS Architecture & AI/ML'
     },
     {
       icon: <Building size={16} />,
