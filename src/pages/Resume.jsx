@@ -32,6 +32,12 @@ const Resume = () => {
 
   const education = [
     {
+      title: "Master of Computer Applications (MCA)",
+      institution: "[Institution Name Pending]",
+      period: "Completed April 2022",
+      desc: "Specialization in Computer Engineering."
+    },
+    {
       title: "Bachelor’s Degree in Computer Science",
       institution: "GGTU",
       period: "2017 - 2020",
@@ -67,6 +73,11 @@ const Resume = () => {
     {
       name: "Sharelyze",
       summary: "File sharing and engagement analytics platform built with Python, Django, DRF, and React for file uploads, sharing controls, and real-time view/download tracking."
+    },
+    {
+      name: "Stratalyze Price Tracker",
+      summary: "Stratalyze Price Tracker is a Python-based solution using Selenium and FastAPI to scrape, monitor, and store product prices from South African e-commerce websites. It provides price-tracking data through APIs for pricing analysis and insights.",
+      tech: ["Python", "FastAPI", "Selenium", "Web Scraping", "REST APIs"]
     }
   ];
 
@@ -189,6 +200,13 @@ const Resume = () => {
                 )}
               </div>
               <p className="selected-project-desc">{project.summary}</p>
+              {project.tech && (
+                <div className="selected-project-tech">
+                  {project.tech.map((t) => (
+                    <span key={t} className="selected-project-tag">{t}</span>
+                  ))}
+                </div>
+              )}
             </article>
           ))}
         </div>
@@ -339,6 +357,10 @@ const Resume = () => {
           gap: 10px;
         }
 
+        .selected-project-card:last-child:nth-child(odd) {
+          grid-column: 1 / -1;
+        }
+
         .selected-project-top {
           display: flex;
           align-items: center;
@@ -381,6 +403,24 @@ const Resume = () => {
           font-size: 0.88rem;
           color: var(--text-secondary);
           line-height: 1.55;
+        }
+
+        .selected-project-tech {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          margin-top: auto;
+          padding-top: 4px;
+        }
+
+        .selected-project-tag {
+          background: #f8fafc;
+          color: var(--text-secondary);
+          padding: 4px 10px;
+          border-radius: 8px;
+          font-size: 0.75rem;
+          font-weight: 600;
+          border: 1px solid var(--border-color);
         }
 
         .resume-page .section-subtitle {
@@ -469,6 +509,7 @@ const Resume = () => {
           .selected-projects-section {
             margin-bottom: 36px;
           }
+          .selected-project-card:last-child:nth-child(odd),
           .skill-group-card:last-child:nth-child(odd) {
             grid-column: auto;
           }

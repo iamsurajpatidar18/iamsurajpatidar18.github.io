@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Github, Linkedin, Mail, MapPin, Briefcase, CheckCircle2, Download, Copy, Check, Twitter } from 'lucide-react';
+import { Github, Linkedin, Mail, MapPin, Briefcase, CheckCircle2, Download, Copy, Check } from 'lucide-react';
 import avatar from '../assets/avatar.png';
 
 const Sidebar = () => {
@@ -96,7 +96,6 @@ const Sidebar = () => {
       <div className="social-links">
         <a href="https://github.com/iamsurajpatidar18" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="GitHub"><Github size={18} /></a>
         <a href="https://in.linkedin.com/in/surajpatidar" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="LinkedIn"><Linkedin size={18} /></a>
-        <a href="#" className="social-icon" aria-label="Twitter"><Twitter size={18} /></a>
       </div>
 
       <style dangerouslySetInnerHTML={{
