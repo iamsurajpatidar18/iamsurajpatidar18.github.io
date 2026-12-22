@@ -1,54 +1,51 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { Server, Database, Shield, Zap, Code, Terminal, Cpu, Globe, Calendar, Briefcase, Bot, Layers } from 'lucide-react';
+import { Server, Database, Shield, Cpu, Bot, Layers, Cloud } from 'lucide-react';
 
 const About = () => {
-  const stats = [
-    { label: "Years Exp", value: "4+", icon: <Calendar size={18} /> },
-    { label: "Projects", value: "10+", icon: <Briefcase size={18} /> },
-    { label: "API Systems", value: "15+", icon: <Terminal size={18} /> },
-    { label: "Reliability", value: "99.9%", icon: <Shield size={18} /> }
-  ];
-
   const services = [
     {
-      icon: <Server size={24} />,
+      icon: <Server size={22} />,
       title: "Backend Development",
-      desc: "Designing and maintaining scalable backend systems using Python, Django, Flask, and FastAPI."
+      desc: "Architecting multi-tenant SaaS platforms, asynchronous job pipelines (Celery & Redis), and high-throughput backend services using Python, Django, DRF, FastAPI, and Flask."
     },
     {
-      icon: <Database size={24} />,
+      icon: <Database size={22} />,
       title: "Data Engineering",
-      desc: "Expertise in PostgreSQL and MySQL for high-performance data modeling and optimization."
+      desc: "Designing relational schemas, query optimization, and vector search architectures with PostgreSQL, pgvector, MySQL, and Redis for data-intensive applications."
     },
     {
-      icon: <Shield size={24} />,
-      title: "API Integration",
-      desc: "Building and consuming RESTful APIs with secure authentication and third-party integrations like Stripe."
+      icon: <Shield size={22} />,
+      title: "API & Payment Integration",
+      desc: "Designing versioned RESTful APIs, webhook pipelines, OAuth/JWT authentication, and Stripe subscription and billing workflows built for reliability and idempotency."
     },
     {
-      icon: <Cpu size={24} />,
-      title: "Core Concepts",
-      desc: "Strong foundation in OOPs, Data Structures, Algorithms, and API security best practices."
+      icon: <Cpu size={22} />,
+      title: "Core Engineering & Security",
+      desc: "Applying clean OOP architecture, modular system design, automated testing, and API security best practices to keep codebases maintainable as products scale."
     },
     {
-      icon: <Bot size={24} />,
-      title: "AI & LLMs",
-      desc: "Integrating Large Language Models and building AI-powered applications."
+      icon: <Bot size={22} />,
+      title: "AI, LLMs & Voice Agents",
+      desc: "Building production AI systems including RAG pipelines, tool-calling copilots, and real-time voice agents with Gemini Live, OpenAI Realtime, LangChain, and pgvector."
     },
     {
-      icon: <Layers size={24} />,
-      title: "Odoo ERP",
-      desc: "Customizing and developing scalable modules for Odoo ERP."
+      icon: <Layers size={22} />,
+      title: "Odoo & ERP Integrations",
+      desc: "Developing custom Odoo ERP modules and building reliable middleware, data synchronization, and API bridges with enterprise systems like SAP."
+    },
+    {
+      icon: <Cloud size={22} />,
+      title: "Cloud & DevOps",
+      desc: "Containerizing and deploying production workloads with Docker, AWS (EC2, Lambda), Nginx, Gunicorn, and automated CI/CD pipelines for secure, repeatable releases."
     }
   ];
 
   return (
     <section className="about-page">
       <Helmet>
-        <title>About | Suraj Patidar | Independent Software Engineer & AI/SaaS Expert</title>
-        <meta name="description" content="Learn more about Suraj Patidar, an Independent Software Engineer specializing in Python backends, SaaS platforms, React/Next.js, and production AI systems." />
+        <title>About | Suraj Patidar | Software Engineer & Technical Consultant</title>
+        <meta name="description" content="Suraj Patidar is a Software Engineer & Technical Consultant specializing in production-ready SaaS platforms, scalable backend architectures, cloud deployment, and AI applications." />
       </Helmet>
 
       <header className="page-header">
@@ -61,33 +58,21 @@ const About = () => {
           I am a <strong>Software Engineer &amp; Technical Consultant</strong> specializing in building production-ready SaaS platforms, scalable backend architectures, and AI-powered applications. I work across the full software development lifecycle, from system architecture and API development to cloud infrastructure, integrations, and deployment. My focus is on engineering reliable, secure, and scalable solutions that solve real-world business problems.
         </p>
         <p>
-          I partner directly with startups, founders, and growing teams to take products from architecture to launch—combining <strong>Python (Django, FastAPI, Flask)</strong>, <strong>React &amp; Next.js</strong>, and applied AI (<strong>LLMs, RAG, and real-time voice agents</strong>) to ship reliable, high-impact software on time.
+          Partnering with founders, startups, and engineering teams, I deliver end-to-end systems powered by <strong>Python (Django, FastAPI, Flask)</strong>, <strong>React &amp; Next.js</strong>, and modern AI workflows including <strong>LLMs, RAG pipelines, and real-time voice agents</strong>.
         </p>
       </section>
 
-      <div className="stats-grid">
-        {stats.map((stat, i) => (
-          <div key={i} className="stat-card glass-card">
-            <div className="stat-icon">{stat.icon}</div>
-            <div className="stat-info">
-              <h3 className="stat-value">{stat.value}</h3>
-              <p className="stat-label">{stat.label}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-
       <section className="services-section">
-        <h3 className="section-subtitle">Technical Expertise</h3>
+        <h2 className="section-subtitle">Technical Expertise</h2>
         <div className="services-grid">
           {services.map((s, i) => (
-            <div key={i} className="service-card glass-card">
-              <div className="service-icon-wrapper">{s.icon}</div>
+            <article key={i} className="service-card glass-card">
+              <div className="service-icon-wrapper" aria-hidden="true">{s.icon}</div>
               <div className="service-body">
-                <h4>{s.title}</h4>
+                <h3>{s.title}</h3>
                 <p>{s.desc}</p>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </section>
@@ -114,57 +99,17 @@ const About = () => {
         .intro-text {
           color: var(--text-secondary);
           font-size: 1rem;
-          line-height: 1.7;
+          line-height: 1.75;
           display: flex;
           flex-direction: column;
           gap: 16px;
-          margin-bottom: 40px;
-        }
-
-        .stats-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 12px;
-          margin-bottom: 40px;
-        }
-
-        .stat-card {
-          padding: 16px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          text-align: center;
-          gap: 12px;
-        }
-
-        .stat-icon {
-          color: var(--accent-color);
-          background: #f1f5f9;
-          width: 40px;
-          height: 40px;
-          border-radius: 10px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          border: 1px solid var(--border-color);
-        }
-
-        .stat-value {
-          font-size: 1.1rem;
-          font-weight: 700;
-          color: var(--text-primary);
-        }
-
-        .stat-label {
-          font-size: 0.7rem;
-          color: var(--text-muted);
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
+          margin-bottom: 36px;
         }
 
         .section-subtitle {
-          font-size: 1.5rem;
-          margin-bottom: 24px;
+          font-size: 1.35rem;
+          font-weight: 700;
+          margin-bottom: 20px;
         }
 
         .services-grid {
@@ -174,52 +119,65 @@ const About = () => {
         }
 
         .service-card {
-          padding: 24px;
+          padding: 20px;
           display: flex;
           flex-direction: column;
-          gap: 16px;
+          gap: 14px;
         }
 
         .service-icon-wrapper {
-          color: var(--accent-color);
+          width: 44px;
+          height: 44px;
+          border-radius: 12px;
+          background: #f1f5f9;
+          border: 1px solid var(--border-color);
+          color: #4f46e5;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           flex-shrink: 0;
         }
 
-        .service-body h4 {
-          margin-bottom: 8px;
-          font-size: 1.1rem;
+        .service-body h3 {
+          margin-bottom: 6px;
+          font-size: 1.05rem;
+          font-weight: 700;
         }
 
         .service-body p {
           color: var(--text-secondary);
-          font-size: 0.9rem;
+          font-size: 0.92rem;
           line-height: 1.6;
         }
 
-        /* Desktop Overrides */
+        /* Tablet & Desktop Overrides */
         @media (min-width: 768px) {
-          .stats-grid {
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-          }
-          .stat-card {
-            flex-direction: row;
-            text-align: left;
-            padding: 24px;
-          }
-          .services-grid {
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-          }
-          .service-card {
-            flex-direction: row;
-            padding: 32px;
+          .page-header {
+            margin-bottom: 28px;
           }
           .page-title {
             font-size: 2.5rem;
           }
           .intro-text {
-            font-size: 1.1rem;
+            font-size: 1.06rem;
+            margin-bottom: 44px;
+          }
+          .section-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+          }
+          .services-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+          }
+          .service-card {
+            flex-direction: row;
+            align-items: flex-start;
+            padding: 24px;
+            gap: 16px;
+          }
+          .service-card:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
           }
         }
       ` }} />

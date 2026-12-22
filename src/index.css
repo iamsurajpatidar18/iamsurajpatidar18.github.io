@@ -66,6 +66,12 @@ a {
   transition: all 0.3s ease;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
 .glass-card {
   background: var(--bg-card);
   border: 1px solid var(--glass-border);

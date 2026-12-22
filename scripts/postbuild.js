@@ -30,8 +30,8 @@ const indexContent = fs.readFileSync(indexPath, 'utf8');
 // Define metadata for static injection (aligned with React Helmet)
 const metadata = {
   'about': {
-    title: 'About | Suraj Patidar | Independent Software Engineer & AI/SaaS Expert',
-    desc: 'Learn more about Suraj Patidar, an Independent Software Engineer specializing in Python backends, SaaS platforms, React/Next.js, and production AI systems.'
+    title: 'About | Suraj Patidar | Software Engineer & Technical Consultant',
+    desc: 'Suraj Patidar is a Software Engineer & Technical Consultant specializing in production-ready SaaS platforms, scalable backend architectures, cloud deployment, and AI applications.'
   },
   'resume': {
     title: 'Resume | Suraj Patidar | Python & Django Expert',
@@ -75,8 +75,8 @@ pages.forEach(page => {
   }
 
   const pageMeta = metadata[page] || {
-    title: 'Suraj Patidar | Software Engineer | Python & Django Expert',
-    desc: 'Portfolio of Suraj Patidar, an Independent Software Engineer specializing in Python, Django, FastAPI, React, Next.js, Stripe billing, and scalable SaaS & AI architectures.'
+    title: 'Suraj Patidar | Software Engineer & Technical Consultant',
+    desc: 'Suraj Patidar is a Software Engineer & Technical Consultant specializing in SaaS architecture, Python backend engineering (Django, FastAPI), React/Next.js, cloud deployment, and AI applications.'
   };
 
   const pageCanonicalUrl = `https://iamsurajpatidar18.github.io/${page}/`;

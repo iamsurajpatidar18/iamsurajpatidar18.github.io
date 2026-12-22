@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Github, Linkedin, Mail, MapPin, Briefcase, Building, Download, Copy, Check, Twitter, MessageCircle } from 'lucide-react';
+import { Github, Linkedin, Mail, MapPin, Briefcase, CheckCircle2, Download, Copy, Check, Twitter } from 'lucide-react';
 import avatar from '../assets/avatar.png';
 
 const Sidebar = () => {
@@ -23,9 +23,9 @@ const Sidebar = () => {
       value: 'SaaS Architecture & AI/ML'
     },
     {
-      icon: <Building size={16} />,
+      icon: <CheckCircle2 size={16} />,
       label: 'Availability',
-      value: 'Independent • Open for Projects'
+      value: 'Open for Consulting & Projects'
     },
   ];
 
@@ -43,10 +43,10 @@ const Sidebar = () => {
           <div className="online-indicator"></div>
         </div>
         <div className="profile-info">
-          <h1 className="profile-name">Suraj Patidar</h1>
+          <p className="profile-name">Suraj Patidar</p>
           <div className="profile-badge-container">
             <span className="tech-badge">Software Engineer</span>
-            <span className="tech-badge">Python Expert</span>
+            <span className="tech-badge">Technical Consultant</span>
           </div>
         </div>
       </div>
@@ -68,7 +68,13 @@ const Sidebar = () => {
                   <p className="contact-value">{info.value}</p>
                 )}
                 {info.isCopyable && (
-                  <button className="small-copy-btn" onClick={handleCopyEmail} title="Copy Email">
+                  <button
+                    type="button"
+                    className="small-copy-btn"
+                    onClick={handleCopyEmail}
+                    title="Copy Email"
+                    aria-label={copied ? 'Email copied' : 'Copy email address'}
+                  >
                     {copied ? <Check size={12} /> : <Copy size={12} />}
                   </button>
                 )}
@@ -88,9 +94,9 @@ const Sidebar = () => {
       <div className="separator"></div>
 
       <div className="social-links">
-        <a href="https://github.com/iamsurajpatidar18" target="_blank" rel="noopener noreferrer" className="social-icon"><Github size={18} /></a>
-        <a href="https://in.linkedin.com/in/surajpatidar" target="_blank" rel="noopener noreferrer" className="social-icon"><Linkedin size={18} /></a>
-        <a href="#" className="social-icon"><Twitter size={18} /></a>
+        <a href="https://github.com/iamsurajpatidar18" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="GitHub"><Github size={18} /></a>
+        <a href="https://in.linkedin.com/in/surajpatidar" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="LinkedIn"><Linkedin size={18} /></a>
+        <a href="#" className="social-icon" aria-label="Twitter"><Twitter size={18} /></a>
       </div>
 
       <style dangerouslySetInnerHTML={{
@@ -144,7 +150,11 @@ const Sidebar = () => {
         }
 
         .profile-name {
+          font-family: 'Outfit', sans-serif;
           font-size: 1.25rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          color: var(--text-primary);
           margin-bottom: 8px;
         }
 
@@ -157,10 +167,10 @@ const Sidebar = () => {
 
         .tech-badge {
           background: #f1f5f9;
-          color: var(--accent-color);
+          color: #4f46e5;
           padding: 3px 8px;
           border-radius: 6px;
-          font-size: 0.65rem;
+          font-size: 0.7rem;
           font-weight: 600;
           border: 1px solid var(--border-color);
         }
@@ -181,22 +191,29 @@ const Sidebar = () => {
           display: flex;
           gap: 12px;
           align-items: center;
+          min-width: 0;
         }
 
         .contact-icon {
-          width: 32px;
-          height: 32px;
+          width: 34px;
+          height: 34px;
           background: #f8fafc;
           border-radius: 8px;
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--accent-color);
+          color: #4f46e5;
           border: 1px solid #f1f5f9;
+          flex-shrink: 0;
+        }
+
+        .contact-text {
+          min-width: 0;
         }
 
         .contact-label {
-          font-size: 0.6rem;
+          font-size: 0.68rem;
+          font-weight: 600;
           color: var(--text-muted);
           text-transform: uppercase;
           letter-spacing: 0.05em;
@@ -209,11 +226,31 @@ const Sidebar = () => {
         }
 
         .contact-value, .contact-link-sidebar {
-          font-size: 0.8rem;
+          font-size: 0.85rem;
           color: var(--text-primary);
           font-weight: 500;
           text-decoration: none;
-          word-break: break-all;
+          overflow-wrap: anywhere;
+        }
+
+        .small-copy-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 4px;
+          border-radius: 6px;
+          background: #f8fafc;
+          border: 1px solid var(--border-color);
+          color: var(--text-muted);
+          cursor: pointer;
+          flex-shrink: 0;
+          transition: all 0.2s ease;
+        }
+
+        .small-copy-btn:hover {
+          color: #4f46e5;
+          border-color: rgba(99, 102, 241, 0.25);
+          background: #eef2ff;
         }
 
         .sidebar-actions .btn {
@@ -238,11 +275,24 @@ const Sidebar = () => {
           border: 1px solid #f1f5f9;
         }
 
+        .social-icon:hover {
+          color: #4f46e5;
+          border-color: rgba(99, 102, 241, 0.25);
+          background: #eef2ff;
+        }
+
+        @media (min-width: 640px) and (max-width: 1023px) {
+          .contact-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+
         /* Desktop Overrides */
-        @media (min-width: 1025px) {
+        @media (min-width: 1024px) {
           .sidebar {
             padding: 32px;
             width: var(--sidebar-width);
+            flex-shrink: 0;
             position: sticky;
             top: 40px;
             gap: 24px;

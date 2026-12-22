@@ -1,66 +1,68 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { ExternalLink, Eye, Code, Layers, Server, Database, Shield } from 'lucide-react';
+import { ExternalLink, AudioLines, Building2, Anchor, CreditCard, BarChart3, Languages } from 'lucide-react';
 
 const Portfolio = () => {
   const projects = [
     {
       title: "NoorAlNirabs",
       category: "AI Voice & Copilot Platform",
-      desc: "Real-time bilingual (Arabic & English) AI voice sales agent powered by Gemini Live, OpenAI Realtime, and ElevenLabs. Executes live SAP/Odoo tool calls for verified pricing, stock, and quotes with strict guardrails against fabricated orders, human agent handoff, a text AI copilot, and automated call transcription & summaries.",
-      tech: ["Python", "FastAPI", "Gemini Live", "OpenAI Realtime", "ElevenLabs", "PostgreSQL + pgvector", "Redis & Celery", "SAP / Odoo"],
-      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
+      desc: "Bilingual (Arabic & English) AI voice sales agent and text copilot platform automating live customer calls, inventory lookups, and post-call summaries while preventing fabricated prices or orders. Built the backend platform and real-time AI workflows in Python and FastAPI—integrating Gemini Live, OpenAI Realtime, and ElevenLabs with live SAP/Odoo tool calls, pgvector RAG, Redis/Celery async jobs, call transcription, human handoff, and output guardrails.",
+      tech: ["Python", "FastAPI", "Gemini Live", "OpenAI Realtime", "ElevenLabs", "PostgreSQL", "pgvector", "Redis", "Celery", "SAP / Odoo"],
+      icon: <AudioLines size={28} />,
       highlight: "Realtime AI Voice"
     },
     {
       title: "MyPrimePG",
       category: "SaaS Platform",
-      desc: "Cloud-based PG and co-living management SaaS automating room and bed occupancy tracking, one-click rent invoicing, automated payment reminders, tenant KYC onboarding, and real-time property analytics.",
-      tech: ["SaaS", "Multi-Property", "Automated Invoicing", "Analytics"],
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+      desc: "Cloud-based PG and co-living property management SaaS centralizing room and bed occupancy, tenant records, rent payment workflows, and complaint tracking across properties. Designed to replace manual spreadsheets with streamlined daily operations for PG owners.",
+      tech: ["SaaS Platform", "Tailwind CSS"],
+      icon: <Building2 size={28} />,
       highlight: "PG Management SaaS",
       url: "https://myprimepg.com"
     },
     {
-      title: "Marinapy",
+      title: "MarinaPy",
       category: "SaaS Platform",
-      desc: "Multi-portal SaaS platform for marina & boating management. Designed and implemented REST APIs for booking management, user roles, and admin workflows.",
-      tech: ["Python", "Django", "DRF", "PostgreSQL"],
-      image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
-      highlight: "Marina Management"
+      desc: "Cloud marina management and berth booking platform unifying slip reservations, invoicing, payments, and boater self-service across multi-role portals. Contributed to backend REST APIs for booking workflows, role-based permissions, and administrative operations.",
+      tech: ["Python", "Django", "Django REST Framework", "PostgreSQL"],
+      icon: <Anchor size={28} />,
+      highlight: "Marina Management",
+      url: "https://marinapy.com"
     },
     {
       title: "Upstrm",
       category: "Fintech",
-      desc: "Developed Flask-based backend services and integrated Stripe payment gateway for digital asset purchases and server-side optimizations.",
-      tech: ["Python", "Flask", "Stripe", "JS"],
-      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80",
-      highlight: "Stripe Integration"
+      desc: "Digital asset commerce platform requiring reliable server-side checkout and transaction processing. Built Flask backend services, integrated the Stripe payment gateway for digital asset purchases, and implemented server-side performance optimizations.",
+      tech: ["Python", "Flask", "Stripe", "JavaScript"],
+      icon: <CreditCard size={28} />,
+      highlight: "Stripe Integration",
+      url: "https://upstrm.io"
     },
     {
       title: "Sharelyze",
       category: "Analytics",
-      desc: "Backend services for file upload, sharing, and analytics. Implemented APIs to track file views and downloads in real-time.",
-      tech: ["Python", "Django", "DRF", "React"],
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+      desc: "File sharing and engagement analytics platform providing visibility into how shared documents are accessed. Contributed to backend services and REST APIs for file upload workflows, sharing controls, and real-time view and download tracking.",
+      tech: ["Python", "Django", "Django REST Framework", "React"],
+      icon: <BarChart3 size={28} />,
       highlight: "File Analytics"
     },
     {
       title: "Feltiv",
-      category: "Media Processing",
-      desc: "Backend modules for voice automation, subtitling, and accessibility tools. Contributed to media processing workflows and API logic.",
-      tech: ["Python", "Django", "DRF"],
-      image: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=800&q=80",
-      highlight: "Media Automation"
+      category: "Media Localization",
+      desc: "Media localization and content governance platform supporting translation, dubbing, subtitling, and accessibility workflows. Contributed to Django backend modules, media processing pipelines, and API logic for voice automation and subtitling.",
+      tech: ["Python", "Django", "Django REST Framework"],
+      icon: <Languages size={28} />,
+      highlight: "Media Automation",
+      url: "https://www.feltiv.com"
     }
   ];
 
   return (
     <section className="portfolio-page">
       <Helmet>
-        <title>Portfolio | Suraj Patidar | Backend Projects & Case Studies</title>
-        <meta name="description" content="Explore the technical portfolio of Suraj Patidar, featuring scalable SaaS platforms, payment integrations (Stripe), and analytics engines built with Python and Django." />
+        <title>Portfolio | Suraj Patidar | SaaS, Backend & AI Projects</title>
+        <meta name="description" content="Selected engineering projects by Suraj Patidar, covering real-time AI voice systems, multi-tenant SaaS platforms, Stripe payment integrations, and scalable Python/Django/FastAPI backends." />
       </Helmet>
 
       <header className="page-header">
@@ -74,39 +76,40 @@ const Portfolio = () => {
             key={i} 
             className="project-card-premium glass-card"
           >
-            <div className="project-preview">
-              <img src={project.image} alt={`${project.title} - ${project.highlight}`} className="project-thumbnail" loading="lazy" />
+            <div className="project-preview" aria-hidden="true">
               <div className="project-badge">{project.highlight}</div>
-              <div className="project-actions">
-                {project.url ? (
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="action-icon"
-                    aria-label={`Visit ${project.title}`}
-                  >
-                    <ExternalLink size={20} />
-                  </a>
-                ) : (
-                  <>
-                    <div className="action-icon" aria-label="View Project"><Eye size={20} /></div>
-                    <div className="action-icon" aria-label="View Code"><Code size={20} /></div>
-                  </>
-                )}
+              <div className="preview-visual">
+                <div className="preview-icon-box">
+                  {project.icon}
+                </div>
+                <span className="preview-monogram">{project.title}</span>
               </div>
             </div>
             
             <div className="project-details">
               <div className="project-meta">
                 <p className="project-cat">{project.category}</p>
-                <h3 className="project-name">{project.title}</h3>
+                <h2 className="project-name">{project.title}</h2>
               </div>
               <p className="project-description">{project.desc}</p>
-              <div className="project-tags">
-                {project.tech.map((t, idx) => (
-                  <span key={idx} className="p-tag">{t}</span>
-                ))}
+              <div className="project-footer">
+                <div className="project-tags">
+                  {project.tech.map((t, idx) => (
+                    <span key={idx} className="p-tag">{t}</span>
+                  ))}
+                </div>
+                {project.url && (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-live-link"
+                    aria-label={`Visit ${project.title} live website (opens in a new tab)`}
+                  >
+                    <span>Visit Live Site</span>
+                    <ExternalLink size={15} aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </div>
           </article>
@@ -116,8 +119,8 @@ const Portfolio = () => {
       <style dangerouslySetInnerHTML={{ __html: `
         .projects-container {
           display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 32px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 24px;
         }
 
         .project-card-premium {
@@ -129,107 +132,108 @@ const Portfolio = () => {
         .project-preview {
           position: relative;
           width: 100%;
-          aspect-ratio: 16/10;
+          aspect-ratio: 16/9;
           overflow: hidden;
+          background:
+            radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px),
+            linear-gradient(135deg, #f8fafc 0%, #eef2ff 55%, #ecfeff 100%);
+          background-size: 18px 18px, 100% 100%;
+          border-bottom: 1px solid var(--border-color);
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
 
-        .project-thumbnail {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        .preview-visual {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 10px;
+          padding-top: 14px;
         }
 
-        .project-card-premium:hover .project-thumbnail {
-          transform: scale(1.08);
+        .preview-icon-box {
+          width: 56px;
+          height: 56px;
+          border-radius: 16px;
+          background: rgba(255, 255, 255, 0.92);
+          border: 1px solid rgba(99, 102, 241, 0.18);
+          color: #4f46e5;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 8px 24px rgba(99, 102, 241, 0.1);
+          transition: transform 0.3s ease;
+        }
+
+        .project-card-premium:hover .preview-icon-box {
+          transform: translateY(-2px);
+        }
+
+        .preview-monogram {
+          font-family: 'Outfit', sans-serif;
+          font-size: 0.95rem;
+          font-weight: 700;
+          color: var(--text-secondary);
+          letter-spacing: -0.01em;
         }
 
         .project-badge {
           position: absolute;
-          top: 16px;
-          left: 16px;
+          top: 14px;
+          left: 14px;
           background: #ffffff;
-          color: var(--accent-color);
-          padding: 6px 12px;
+          color: #4f46e5;
+          padding: 5px 11px;
           border-radius: 8px;
           font-size: 0.7rem;
-          font-weight: 800;
+          font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.05em;
           border: 1px solid var(--border-color);
           box-shadow: 0 4px 12px rgba(0,0,0,0.05);
         }
 
-        .project-actions {
-          position: absolute;
-          inset: 0;
-          background: rgba(255, 255, 255, 0.4);
-          backdrop-filter: blur(4px);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 16px;
-          opacity: 0;
-          transition: opacity 0.3s ease;
-        }
-
-        .project-card-premium:hover .project-actions {
-          opacity: 1;
-        }
-
-        .action-icon {
-          width: 48px;
-          height: 48px;
-          background: #ffffff;
-          color: var(--text-primary);
-          border-radius: 14px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          transition: all 0.2s ease;
-          border: 1px solid var(--border-color);
-          box-shadow: var(--shadow-sm);
-        }
-
-        .action-icon:hover {
-          color: var(--accent-color);
-          border-color: var(--accent-color);
-          transform: translateY(-4px);
-        }
-
         .project-details {
           padding: 24px;
           display: flex;
           flex-direction: column;
-          gap: 16px;
+          gap: 14px;
           flex: 1;
         }
 
         .project-cat {
-          font-size: 0.8rem;
-          color: var(--accent-color);
+          font-size: 0.78rem;
+          color: #4f46e5;
           font-weight: 700;
           text-transform: uppercase;
-          letter-spacing: 0.1em;
+          letter-spacing: 0.08em;
           margin-bottom: 4px;
         }
 
         .project-name {
-          font-size: 1.4rem;
+          font-size: 1.35rem;
           font-weight: 700;
         }
 
         .project-description {
-          font-size: 0.95rem;
+          font-size: 0.93rem;
           color: var(--text-secondary);
-          line-height: 1.6;
+          line-height: 1.65;
+        }
+
+        .project-footer {
+          margin-top: auto;
+          padding-top: 4px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
         }
 
         .project-tags {
           display: flex;
-          gap: 8px;
+          gap: 7px;
           flex-wrap: wrap;
-          margin-top: auto;
         }
 
         .p-tag {
@@ -242,9 +246,40 @@ const Portfolio = () => {
           font-weight: 600;
         }
 
+        .project-live-link {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          align-self: flex-start;
+          padding: 8px 14px;
+          border-radius: 10px;
+          font-size: 0.84rem;
+          font-weight: 600;
+          color: #4f46e5;
+          background: #eef2ff;
+          border: 1px solid rgba(99, 102, 241, 0.22);
+          transition: all 0.2s ease;
+        }
+
+        .project-live-link:hover {
+          background: #4f46e5;
+          color: #ffffff;
+          border-color: #4f46e5;
+          transform: translateY(-1px);
+        }
+
+        .project-live-link:focus-visible {
+          outline: 2px solid var(--accent-color);
+          outline-offset: 2px;
+        }
+
         @media (max-width: 900px) {
           .projects-container {
             grid-template-columns: 1fr;
+          }
+          .project-details {
+            padding: 20px;
           }
         }
       ` }} />

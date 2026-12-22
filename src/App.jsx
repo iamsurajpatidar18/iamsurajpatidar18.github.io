@@ -15,13 +15,13 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Suraj Patidar",
-  "jobTitle": "Software Engineer",
+  "jobTitle": "Software Engineer & Technical Consultant",
   "url": "https://iamsurajpatidar18.github.io",
   "sameAs": [
     "https://github.com/iamsurajpatidar18",
     "https://in.linkedin.com/in/surajpatidar"
   ],
-  "description": "Independent Software Engineer & Technical Consultant specializing in Python (Django, FastAPI), React/Next.js, scalable SaaS architectures, and real-time AI systems."
+  "description": "Software Engineer & Technical Consultant specializing in SaaS architecture, Python backend engineering, full-stack web platforms, cloud deployment, and production AI applications."
 };
 
 function AppContent() {
@@ -31,8 +31,8 @@ function AppContent() {
   return (
     <div className="app-shell">
       <Helmet>
-        <title>Suraj Patidar | Software Engineer | Python & Django Expert</title>
-        <meta name="description" content="Portfolio of Suraj Patidar, an Independent Software Engineer specializing in Python, Django, FastAPI, React, Next.js, Stripe billing, and scalable SaaS & AI architectures." />
+        <title>Suraj Patidar | Software Engineer &amp; Technical Consultant</title>
+        <meta name="description" content="Suraj Patidar is a Software Engineer & Technical Consultant specializing in SaaS architecture, Python backend engineering (Django, FastAPI), React/Next.js, cloud deployment, and AI applications." />
         <link rel="canonical" href={canonicalUrl} />
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
@@ -127,9 +127,15 @@ function AppContent() {
         }
 
         .content-wrapper {
-          padding: 20px 12px;
+          padding: 24px 18px;
           flex: 1;
           min-height: auto;
+        }
+
+        @media (min-width: 640px) {
+          .content-wrapper {
+            padding: 32px;
+          }
         }
 
         @media (min-width: 1024px) {
