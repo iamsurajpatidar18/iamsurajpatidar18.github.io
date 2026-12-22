@@ -5,7 +5,7 @@ import { ExternalLink, AudioLines, Building2, Anchor, CreditCard, BarChart3, Lan
 const Portfolio = () => {
   const projects = [
     {
-      title: "AoorAlNibras",
+      title: "NoorAlNibras",
       category: "AI Voice & Copilot Platform",
       desc: "Bilingual (Arabic & English) AI voice sales agent and text copilot platform automating live customer calls, inventory lookups, and post-call summaries while preventing fabricated prices or orders. Built the backend platform and real-time AI workflows in Python and FastAPI—integrating Gemini Live, OpenAI Realtime, and ElevenLabs with live SAP/Odoo tool calls, pgvector RAG, Redis/Celery async jobs, call transcription, human handoff, and output guardrails.",
       tech: ["Python", "FastAPI", "Gemini Live", "OpenAI Realtime", "ElevenLabs", "PostgreSQL", "pgvector", "Redis", "Celery", "SAP / Odoo"],
