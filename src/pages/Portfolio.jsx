@@ -6,6 +6,23 @@ import { ExternalLink, Eye, Code, Layers, Server, Database, Shield } from 'lucid
 const Portfolio = () => {
   const projects = [
     {
+      title: "NoorAlNirabs",
+      category: "AI Voice & Copilot Platform",
+      desc: "Real-time bilingual (Arabic & English) AI voice sales agent powered by Gemini Live, OpenAI Realtime, and ElevenLabs. Executes live SAP/Odoo tool calls for verified pricing, stock, and quotes with strict guardrails against fabricated orders, human agent handoff, a text AI copilot, and automated call transcription & summaries.",
+      tech: ["Python", "FastAPI", "Gemini Live", "OpenAI Realtime", "ElevenLabs", "PostgreSQL + pgvector", "Redis & Celery", "SAP / Odoo"],
+      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
+      highlight: "Realtime AI Voice"
+    },
+    {
+      title: "MyPrimePG",
+      category: "SaaS Platform",
+      desc: "Cloud-based PG and co-living management SaaS automating room and bed occupancy tracking, one-click rent invoicing, automated payment reminders, tenant KYC onboarding, and real-time property analytics.",
+      tech: ["SaaS", "Multi-Property", "Automated Invoicing", "Analytics"],
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+      highlight: "PG Management SaaS",
+      url: "https://myprimepg.com"
+    },
+    {
       title: "Marinapy",
       category: "SaaS Platform",
       desc: "Multi-portal SaaS platform for marina & boating management. Designed and implemented REST APIs for booking management, user roles, and admin workflows.",
@@ -61,8 +78,22 @@ const Portfolio = () => {
               <img src={project.image} alt={`${project.title} - ${project.highlight}`} className="project-thumbnail" loading="lazy" />
               <div className="project-badge">{project.highlight}</div>
               <div className="project-actions">
-                <div className="action-icon" aria-label="View Project"><Eye size={20} /></div>
-                <div className="action-icon" aria-label="View Code"><Code size={20} /></div>
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="action-icon"
+                    aria-label={`Visit ${project.title}`}
+                  >
+                    <ExternalLink size={20} />
+                  </a>
+                ) : (
+                  <>
+                    <div className="action-icon" aria-label="View Project"><Eye size={20} /></div>
+                    <div className="action-icon" aria-label="View Code"><Code size={20} /></div>
+                  </>
+                )}
               </div>
             </div>
             
@@ -171,6 +202,7 @@ const Portfolio = () => {
           display: flex;
           flex-direction: column;
           gap: 16px;
+          flex: 1;
         }
 
         .project-cat {
@@ -197,6 +229,7 @@ const Portfolio = () => {
           display: flex;
           gap: 8px;
           flex-wrap: wrap;
+          margin-top: auto;
         }
 
         .p-tag {

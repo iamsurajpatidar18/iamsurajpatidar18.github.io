@@ -47,8 +47,8 @@ const About = () => {
   return (
     <section className="about-page">
       <Helmet>
-        <title>About | Suraj Patidar | Software Engineer & Python Expert</title>
-        <meta name="description" content="Learn more about Suraj Patidar, a result-oriented Software Engineer at PySquad Informatics LLP specializing in Python backend development and scalable architecture." />
+        <title>About | Suraj Patidar | Independent Software Engineer & AI/SaaS Expert</title>
+        <meta name="description" content="Learn more about Suraj Patidar, an Independent Software Engineer specializing in Python backends, SaaS platforms, React/Next.js, and production AI systems." />
       </Helmet>
 
       <header className="page-header">
@@ -58,10 +58,10 @@ const About = () => {
 
       <section className="intro-text">
         <p>
-          I am a <strong>Software Engineer</strong> at <strong>PySquad Informatics LLP</strong> since 2022. I am a result-oriented Python Backend Developer with hands-on experience designing, developing, and maintaining scalable backend systems.
+          I am a <strong>Software Engineer &amp; Technical Consultant</strong> specializing in building production-ready SaaS platforms, scalable backend architectures, and AI-powered applications. I work across the full software development lifecycle, from system architecture and API development to cloud infrastructure, integrations, and deployment. My focus is on engineering reliable, secure, and scalable solutions that solve real-world business problems.
         </p>
         <p>
-          My expertise lies in the Python ecosystem, specifically <strong>Django, Flask, and FastAPI</strong>. I thrive in Agile environments, writing clean and efficient code using OOP principles, and collaborating closely with cross-functional teams to deliver high-quality software solutions.
+          I partner directly with startups, founders, and growing teams to take products from architecture to launch—combining <strong>Python (Django, FastAPI, Flask)</strong>, <strong>React &amp; Next.js</strong>, and applied AI (<strong>LLMs, RAG, and real-time voice agents</strong>) to ship reliable, high-impact software on time.
         </p>
       </section>
 

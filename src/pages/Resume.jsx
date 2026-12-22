@@ -8,7 +8,7 @@ const Resume = () => {
     {
       title: "Software Engineer",
       company: "PySquad Informatics LLP",
-      period: "July 2022 - Present",
+      period: "July 2022 - July 2026",
       desc: "Designing, developing, and maintaining backend applications using Python, Django, and Flask. Building RESTful APIs, optimizing PostgreSQL performance, and collaborating in an Agile/Scrum environment."
     }
   ];
@@ -26,7 +26,7 @@ const Resume = () => {
     {
       title: "Languages & Frameworks",
       icon: <Terminal size={18} />,
-      skills: ["Python", "Django", "Flask", "FastAPI", "Odoo", "REST APIs"]
+      skills: ["Python", "Django", "Flask", "FastAPI", "React", "Next.js", "Odoo", "REST APIs"]
     },
     {
       title: "Databases",

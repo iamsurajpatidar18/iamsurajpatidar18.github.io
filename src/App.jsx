@@ -21,7 +21,7 @@ const structuredData = {
     "https://github.com/iamsurajpatidar18",
     "https://in.linkedin.com/in/surajpatidar"
   ],
-  "description": "Result-oriented Python Backend Developer with hands-on experience designing, developing, and maintaining scalable backend systems at PySquad."
+  "description": "Independent Software Engineer & Technical Consultant specializing in Python (Django, FastAPI), React/Next.js, scalable SaaS architectures, and real-time AI systems."
 };
 
 function AppContent() {
@@ -32,7 +32,7 @@ function AppContent() {
     <div className="app-shell">
       <Helmet>
         <title>Suraj Patidar | Software Engineer | Python & Django Expert</title>
-        <meta name="description" content="Portfolio of Suraj Patidar, a Python Backend Developer at PySquad Informatics LLP. Specializing in Django, FastAPI, Stripe integration, and scalable SaaS architecture." />
+        <meta name="description" content="Portfolio of Suraj Patidar, an Independent Software Engineer specializing in Python, Django, FastAPI, React, Next.js, Stripe billing, and scalable SaaS & AI architectures." />
         <link rel="canonical" href={canonicalUrl} />
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

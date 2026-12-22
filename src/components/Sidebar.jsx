@@ -24,9 +24,8 @@ const Sidebar = () => {
     },
     {
       icon: <Building size={16} />,
-      label: 'Current Organisation',
-      value: 'PySquad',
-      link: 'https://www.pysquad.com'
+      label: 'Availability',
+      value: 'Independent • Open for Projects'
     },
   ];
 
