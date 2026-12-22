@@ -22,7 +22,6 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.3",
     "gh-pages": "^6.3.0",
-    "vite": "^5.4.10",
-    "vite-plugin-static-copy": "^4.1.0"
+    "vite": "^5.4.10"
   }
 }
