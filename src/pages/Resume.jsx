@@ -3,8 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import {
   Briefcase,
   GraduationCap,
-  FolderGit2,
-  ExternalLink,
   Terminal,
   Code2,
   Database,
@@ -42,42 +40,6 @@ const Resume = () => {
       institution: "GGTU",
       period: "2017 - 2020",
       desc: "Completed undergraduate coursework in computer science fundamentals, object-oriented programming, data structures, algorithms, and relational database concepts."
-    }
-  ];
-
-  const selectedProjects = [
-    {
-      name: "MyPrimePG",
-      summary: "Cloud-based PG and co-living management SaaS platform for room occupancy, tenant records, rent payments, and complaint tracking.",
-      url: "https://myprimepg.com"
-    },
-    {
-      name: "MarinaPy",
-      summary: "Cloud marina management and berth booking platform built with Python, Django, DRF, and PostgreSQL for slip reservations, roles, and admin workflows.",
-      url: "https://marinapy.com"
-    },
-    {
-      name: "Upstrm",
-      summary: "Digital asset commerce platform with Python and Flask backend services, Stripe payment gateway integration, and server-side optimizations.",
-      url: "https://upstrm.io"
-    },
-    {
-      name: "Feltiv",
-      summary: "Media localization and governance platform built with Python, Django, and DRF supporting translation, dubbing, subtitling, and voice automation.",
-      url: "https://www.feltiv.com"
-    },
-    {
-      name: "NoorAlNirabs",
-      summary: "Bilingual (Arabic & English) real-time AI voice sales agent and text copilot using Python, FastAPI, Gemini Live, OpenAI Realtime, ElevenLabs, pgvector RAG, Redis, Celery, and SAP/Odoo tool calls."
-    },
-    {
-      name: "Sharelyze",
-      summary: "File sharing and engagement analytics platform built with Python, Django, DRF, and React for file uploads, sharing controls, and real-time view/download tracking."
-    },
-    {
-      name: "Stratalyze Price Tracker",
-      summary: "Stratalyze Price Tracker is a Python-based solution using Selenium and FastAPI to scrape, monitor, and store product prices from South African e-commerce websites. It provides price-tracking data through APIs for pricing analysis and insights.",
-      tech: ["Python", "FastAPI", "Selenium", "Web Scraping", "REST APIs"]
     }
   ];
 
@@ -174,43 +136,6 @@ const Resume = () => {
           </div>
         </section>
       </div>
-
-      <section className="selected-projects-section" aria-labelledby="selected-projects-heading">
-        <div className="resume-section-header">
-          <div className="icon-badge" aria-hidden="true"><FolderGit2 size={20} /></div>
-          <h2 id="selected-projects-heading" className="resume-section-title">Selected Projects</h2>
-        </div>
-
-        <div className="selected-projects-grid">
-          {selectedProjects.map((project) => (
-            <article key={project.name} className="selected-project-card glass-card">
-              <div className="selected-project-top">
-                <h3 className="selected-project-title">{project.name}</h3>
-                {project.url && (
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="selected-project-link"
-                    aria-label={`Visit ${project.name} live website (opens in a new tab)`}
-                  >
-                    <span>Live</span>
-                    <ExternalLink size={14} aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-              <p className="selected-project-desc">{project.summary}</p>
-              {project.tech && (
-                <div className="selected-project-tech">
-                  {project.tech.map((t) => (
-                    <span key={t} className="selected-project-tag">{t}</span>
-                  ))}
-                </div>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
 
       <section className="skills-section-v2" aria-labelledby="skills-heading">
         <h2 id="skills-heading" className="section-subtitle">Technical Skills</h2>
@@ -340,89 +265,6 @@ const Resume = () => {
           line-height: 1.55;
         }
 
-        .selected-projects-section {
-          margin-bottom: 48px;
-        }
-
-        .selected-projects-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 16px;
-        }
-
-        .selected-project-card {
-          padding: 20px;
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
-
-        .selected-project-card:last-child:nth-child(odd) {
-          grid-column: 1 / -1;
-        }
-
-        .selected-project-top {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 12px;
-        }
-
-        .selected-project-title {
-          font-size: 1.05rem;
-          font-weight: 700;
-        }
-
-        .selected-project-link {
-          display: inline-flex;
-          align-items: center;
-          gap: 5px;
-          padding: 4px 10px;
-          border-radius: 8px;
-          font-size: 0.78rem;
-          font-weight: 600;
-          color: #4f46e5;
-          background: #eef2ff;
-          border: 1px solid rgba(99, 102, 241, 0.22);
-          flex-shrink: 0;
-          transition: all 0.2s ease;
-        }
-
-        .selected-project-link:hover {
-          background: #4f46e5;
-          color: #ffffff;
-          border-color: #4f46e5;
-        }
-
-        .selected-project-link:focus-visible {
-          outline: 2px solid var(--accent-color);
-          outline-offset: 2px;
-        }
-
-        .selected-project-desc {
-          font-size: 0.88rem;
-          color: var(--text-secondary);
-          line-height: 1.55;
-        }
-
-        .selected-project-tech {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 6px;
-          margin-top: auto;
-          padding-top: 4px;
-        }
-
-        .selected-project-tag {
-          background: #f8fafc;
-          color: var(--text-secondary);
-          padding: 4px 10px;
-          border-radius: 8px;
-          font-size: 0.75rem;
-          font-weight: 600;
-          border: 1px solid var(--border-color);
-        }
-
         .resume-page .section-subtitle {
           font-size: 1.4rem;
           font-weight: 700;
@@ -498,7 +340,6 @@ const Resume = () => {
 
         @media (max-width: 900px) {
           .resume-grid,
-          .selected-projects-grid,
           .skills-container-v2 {
             grid-template-columns: 1fr;
           }
@@ -506,10 +347,6 @@ const Resume = () => {
             gap: 32px;
             margin-bottom: 36px;
           }
-          .selected-projects-section {
-            margin-bottom: 36px;
-          }
-          .selected-project-card:last-child:nth-child(odd),
           .skill-group-card:last-child:nth-child(odd) {
             grid-column: auto;
           }

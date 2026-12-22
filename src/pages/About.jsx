@@ -3,6 +3,51 @@ import { Helmet } from 'react-helmet-async';
 import { Server, Database, Shield, Cpu, Bot, Layers, Cloud } from 'lucide-react';
 
 const About = () => {
+  const stats = [
+    {
+      label: "Years of Experience",
+      value: "4+",
+      icon: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+      )
+    },
+    {
+      label: "Projects Delivered",
+      value: "10+",
+      icon: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+        </svg>
+      )
+    },
+    {
+      label: "API Systems",
+      value: "15+",
+      icon: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polyline points="4 17 10 11 4 5" />
+          <line x1="12" y1="19" x2="20" y2="19" />
+        </svg>
+      )
+    },
+    {
+      label: "Reliability",
+      value: "99.9%",
+      icon: (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      )
+    }
+  ];
+
   const services = [
     {
       icon: <Server size={22} />,
@@ -62,6 +107,18 @@ const About = () => {
         </p>
       </section>
 
+      <div className="stats-grid" aria-label="Career highlights">
+        {stats.map((stat) => (
+          <div key={stat.label} className="stat-card glass-card">
+            <div className="stat-icon" aria-hidden="true">{stat.icon}</div>
+            <div className="stat-info">
+              <p className="stat-value">{stat.value}</p>
+              <p className="stat-label">{stat.label}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
       <section className="services-section">
         <h2 className="section-subtitle">Technical Expertise</h2>
         <div className="services-grid">
@@ -103,7 +160,63 @@ const About = () => {
           display: flex;
           flex-direction: column;
           gap: 16px;
+          margin-bottom: 32px;
+        }
+
+        .stats-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
           margin-bottom: 36px;
+        }
+
+        .stat-card {
+          padding: 18px 14px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          gap: 12px;
+          transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .stat-card:hover {
+          transform: translateY(-2px);
+        }
+
+        .stat-icon {
+          color: #4f46e5;
+          background: #f1f5f9;
+          width: 42px;
+          height: 42px;
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: 1px solid var(--border-color);
+          flex-shrink: 0;
+        }
+
+        .stat-info {
+          min-width: 0;
+        }
+
+        .stat-value {
+          font-family: 'Outfit', sans-serif;
+          font-size: 1.35rem;
+          font-weight: 700;
+          line-height: 1.2;
+          color: var(--text-primary);
+          margin-bottom: 4px;
+        }
+
+        .stat-label {
+          font-size: 0.72rem;
+          font-weight: 600;
+          color: var(--text-muted);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          line-height: 1.35;
         }
 
         .section-subtitle {
@@ -151,6 +264,19 @@ const About = () => {
         }
 
         /* Tablet & Desktop Overrides */
+        @media (min-width: 640px) {
+          .stats-grid {
+            gap: 16px;
+          }
+          .stat-card {
+            flex-direction: row;
+            align-items: center;
+            text-align: left;
+            padding: 20px;
+            gap: 14px;
+          }
+        }
+
         @media (min-width: 768px) {
           .page-header {
             margin-bottom: 28px;
@@ -160,6 +286,9 @@ const About = () => {
           }
           .intro-text {
             font-size: 1.06rem;
+            margin-bottom: 36px;
+          }
+          .stats-grid {
             margin-bottom: 44px;
           }
           .section-subtitle {
@@ -178,6 +307,20 @@ const About = () => {
           }
           .service-card:last-child:nth-child(odd) {
             grid-column: 1 / -1;
+          }
+        }
+
+        @media (min-width: 1200px) {
+          .stats-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+          }
+          .stat-card {
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            padding: 20px;
+            gap: 12px;
           }
         }
       ` }} />

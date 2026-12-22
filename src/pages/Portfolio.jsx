@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { ExternalLink, AudioLines, Building2, Anchor, CreditCard, BarChart3, Languages } from 'lucide-react';
+import { ExternalLink, AudioLines, Building2, Anchor, CreditCard, BarChart3, Languages, TrendingUp } from 'lucide-react';
 
 const Portfolio = () => {
   const projects = [
@@ -55,6 +55,14 @@ const Portfolio = () => {
       icon: <Languages size={28} />,
       highlight: "Media Automation",
       url: "https://www.feltiv.com"
+    },
+    {
+      title: "Stratalyze Price Tracker",
+      category: "Data & API Engineering",
+      desc: "A Python-based solution using Selenium and FastAPI to scrape, monitor, and store product prices from South African e-commerce websites. It provides price-tracking data through APIs for pricing analysis and insights.",
+      tech: ["Python", "FastAPI", "Selenium", "Web Scraping", "REST APIs"],
+      icon: <TrendingUp size={28} />,
+      highlight: "Price Tracking APIs"
     }
   ];
 
@@ -127,6 +135,14 @@ const Portfolio = () => {
           overflow: hidden;
           display: flex;
           flex-direction: column;
+        }
+
+        .project-card-premium:last-child:nth-child(odd) {
+          grid-column: 1 / -1;
+        }
+
+        .project-card-premium:last-child:nth-child(odd) .project-preview {
+          max-height: 240px;
         }
 
         .project-preview {
@@ -277,6 +293,12 @@ const Portfolio = () => {
         @media (max-width: 900px) {
           .projects-container {
             grid-template-columns: 1fr;
+          }
+          .project-card-premium:last-child:nth-child(odd) {
+            grid-column: auto;
+          }
+          .project-card-premium:last-child:nth-child(odd) .project-preview {
+            max-height: none;
           }
           .project-details {
             padding: 20px;
