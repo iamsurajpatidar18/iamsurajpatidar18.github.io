@@ -5,7 +5,7 @@ import { ExternalLink, AudioLines, Building2, Anchor, CreditCard, BarChart3, Lan
 const Portfolio = () => {
   const projects = [
     {
-      title: "NoorAlNirabs",
+      title: "AoorAlNibras",
       category: "AI Voice & Copilot Platform",
       desc: "Bilingual (Arabic & English) AI voice sales agent and text copilot platform automating live customer calls, inventory lookups, and post-call summaries while preventing fabricated prices or orders. Built the backend platform and real-time AI workflows in Python and FastAPI—integrating Gemini Live, OpenAI Realtime, and ElevenLabs with live SAP/Odoo tool calls, pgvector RAG, Redis/Celery async jobs, call transcription, human handoff, and output guardrails.",
       tech: ["Python", "FastAPI", "Gemini Live", "OpenAI Realtime", "ElevenLabs", "PostgreSQL", "pgvector", "Redis", "Celery", "SAP / Odoo"],
@@ -59,7 +59,7 @@ const Portfolio = () => {
     {
       title: "Stratalyze Price Tracker",
       category: "Data & API Engineering",
-      desc: "A Python-based solution using Selenium and FastAPI to scrape, monitor, and store product prices from South African e-commerce websites. It provides price-tracking data through APIs for pricing analysis and insights.",
+      desc: "Stratalyze Price Tracker is a Python-based solution using Selenium and FastAPI to scrape, monitor, and store product prices from South African e-commerce websites. It provides price-tracking data through APIs for pricing analysis and insights.",
       tech: ["Python", "FastAPI", "Selenium", "Web Scraping", "REST APIs"],
       icon: <TrendingUp size={28} />,
       highlight: "Price Tracking APIs"

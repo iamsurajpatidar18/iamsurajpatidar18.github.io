@@ -31,7 +31,7 @@ const Resume = () => {
   const education = [
     {
       title: "Master of Computer Applications (MCA)",
-      institution: "[Institution Name Pending]",
+      institution: "Jagannath University, Jaipur",
       period: "Completed April 2022",
       desc: "Specialization in Computer Engineering."
     },
